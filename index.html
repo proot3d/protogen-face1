@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Protogen</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #000;
+  color: #39ff14;
+  font-family: monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+canvas {
+  width: min(96vw, 900px);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 12px;
+}
+button {
+  background: #061406;
+  color: #39ff14;
+  border: 2px solid #39ff14;
+  padding: 10px 15px;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:active { background: #174017; }
+</style>
+</head>
+<body>
+
+<canvas id="face" width="160" height="120"></canvas>
+
+<div class="controls">
+  <button onclick="expression='happy'">Happy</button>
+  <button onclick="expression='normal'">Normal</button>
+  <button onclick="expression='angry'">Angry</button>
+  <button onclick="expression='surprised'">Surprised</button>
+  <button onclick="document.documentElement.requestFullscreen()">Fullscreen</button>
+</div>
+
+<script>
+const canvas = document.getElementById("face");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+
+let expression = "normal";
+let blink = 0;
+let look = 0;
+let nextBlink = Date.now() + 2500;
+
+function pixel(x,y,w,h,color="#39ff14") {
+  ctx.fillStyle=color;
+  ctx.fillRect(x,y,w,h);
+}
+
+function drawEye(x, closed, angry) {
+  if (closed) {
+    pixel(x,45,28,4);
+    pixel(x+4,41,20,4);
+    return;
+  }
+  if (angry) {
+    pixel(x,38,28,5);
+    pixel(x+5,43,20,5);
+  } else {
+    pixel(x+3,35,22,5);
+    pixel(x,40,28,18);
+  }
+  pixel(x+10+look,43,8,10,"#000");
+  pixel(x+12+look,44,4,5);
+}
+
+function draw() {
+  ctx.fillStyle="#000";
+  ctx.fillRect(0,0,160,120);
+
+  // Fox ears
+  pixel(30,24,12,4);
+  pixel(34,16,8,8);
+  pixel(40,10,5,8);
+  pixel(118,24,12,4);
+  pixel(118,16,8,8);
+  pixel(115,10,5,8);
+
+  // Inner ears
+  pixel(38,19,3,7,"#147d10");
+  pixel(119,19,3,7,"#147d10");
+
+  // Outer visor
+  pixel(26,27,108,4);
+  pixel(18,31,124,8);
+  pixel(14,39,132,38);
+  pixel(18,77,124,8);
+  pixel(27,85,106,4);
+
+  // Eyes
+  let closed=blink>0;
+  let angry=expression==="angry";
+  drawEye(32,closed,angry);
+  drawEye(100,closed,angry);
+
+  // Mouth / muzzle
+  if(expression==="happy") {
+    pixel(66,70,28,4);
+    pixel(62,74,4,5);
+    pixel(94,74,4,5);
+    pixel(70,78,20,4);
+  } else if(expression==="surprised") {
+    pixel(74,72,12,12);
+  } else if(expression==="angry") {
+    pixel(68,74,24,4);
+    pixel(72,70,16,4);
+  } else {
+    pixel(70,75,20,4);
+    pixel(74,79,12,4);
+  }
+
+  // Muzzle details
+  pixel(76,65,8,4);
+  pixel(62,87,36,3,"#147d10");
+
+  // Visor shine
+  pixel(25,34,4,4,"#147d10");
+  pixel(131,34,4,4,"#147d10");
+
+  // Status lights
+  pixel(76,99,8,3);
+  pixel(87,99,4,3);
+}
+
+function animate() {
+  const now=Date.now();
+
+  if(now>nextBlink && blink===0) {
+    blink=5;
+    nextBlink=now+2200+Math.random()*3000;
+  }
+
+  if(blink>0) blink--;
+
+  if(Math.random()<0.012) look=Math.random()<0.5?-2:2;
+  if(Math.random()<0.02) look=0;
+
+  draw();
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+canvas.addEventListener("click",()=>{
+  expression="happy";
+  setTimeout(()=>expression="normal",1200);
+});
+</script>
+</body>
+</html>
