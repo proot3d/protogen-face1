@@ -1,222 +1,135 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Protogen Face</title>
 <style>
-* { box-sizing:border-box; }
-body {
- margin:0;
- min-height:100vh;
- background:#020504;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- overflow:hidden;
- font-family:Arial;
-}
-svg {
- width:min(96vw,950px);
- height:auto;
-}
-.glow { filter:url(#glow); }
-#eyes { transform-origin:center; }
-.blink #eyes { transform:scaleY(.08); }
-button {
- background:#071b10;
- color:#65ff99;
- border:1px solid #36ef79;
- border-radius:20px;
- padding:11px 19px;
- margin:5px;
-}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #000;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+  svg {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+  }
+  .green {
+    stroke: #39ff75;
+    filter: drop-shadow(0 0 7px #00ff55);
+  }
+  #eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 5s infinite;
+  }
+  @keyframes blink {
+    0%, 46%, 49%, 100% { transform: scaleY(1); }
+    47%, 48% { transform: scaleY(.08); }
+  }
+  #pupil {
+    animation: look 6s ease-in-out infinite;
+  }
+  @keyframes look {
+    0%, 100% { transform: translateX(0); }
+    35% { transform: translateX(-8px); }
+    65% { transform: translateX(5px); }
+  }
+  .mouth {
+    transition: d .2s;
+  }
 </style>
 </head>
 <body>
 
-<svg id="face" viewBox="0 0 800 600">
-<defs>
- <linearGradient id="green" x2="0" y2="1">
-  <stop stop-color="#c4ffcf"/>
-  <stop offset=".5" stop-color="#50ff83"/>
-  <stop offset="1" stop-color="#08ae4c"/>
- </linearGradient>
- <linearGradient id="visor" x2="0" y2="1">
-  <stop stop-color="#15291d"/>
-  <stop offset="1" stop-color="#020805"/>
- </linearGradient>
- <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
-  <feGaussianBlur stdDeviation="7" result="b"/>
-  <feMerge>
-   <feMergeNode in="b"/>
-   <feMergeNode in="SourceGraphic"/>
-  </feMerge>
- </filter>
-</defs>
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="eyeGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c2ffd2"/>
+      <stop offset="50%" stop-color="#39ff75"/>
+      <stop offset="100%" stop-color="#00a83c"/>
+    </linearGradient>
+  </defs>
 
-<!-- Robotic fox ear housings -->
-<path d="M185 260 L145 65 Q142 42 165 55 L305 205
- L290 280 Z"
- fill="#0a2013" stroke="#39ed78" stroke-width="8"/>
+  <!-- Upper snout and forehead profile -->
+  <path class="green" d="
+    M 115 206
+    Q 155 191 205 174
+    Q 245 151 292 150
+    Q 330 148 365 169
+  " fill="none" stroke-width="7" stroke-linecap="round"/>
 
-<path d="M615 260 L655 65 Q658 42 635 55 L495 205
- L510 280 Z"
- fill="#0a2013" stroke="#39ed78" stroke-width="8"/>
+  <!-- Nose -->
+  <path d="M 91 207 Q 105 194 124 201 Q 130 211 116 219 Q 99 220 91 207Z"
+    fill="#39ff75" filter="drop-shadow(0 0 8px #00ff55)"/>
 
-<!-- Ear lights -->
-<path d="M178 105 L245 206 L205 205 Z"
- fill="#36dc70"/>
-<path d="M622 105 L555 206 L595 205 Z"
- fill="#36dc70"/>
+  <!-- Short muzzle detail -->
+  <path class="green" d="
+    M 125 220
+    Q 158 228 191 221
+    Q 211 217 229 207
+  " fill="none" stroke-width="4" stroke-linecap="round"/>
 
-<!-- Main integrated visor -->
-<path d="
- M150 290
- Q155 225 235 210
- Q400 155 565 210
- Q645 225 650 290
- L635 420
- Q625 485 550 490
- Q400 530 250 490
- Q175 485 165 420 Z"
- fill="url(#visor)"
- stroke="#3cf282"
- stroke-width="8"
- stroke-linejoin="round"/>
+  <!-- One large robotic eye -->
+  <g id="eye">
+    <path d="
+      M 258 184
+      Q 298 142 350 170
+      Q 369 183 360 207
+      Q 324 239 273 214
+      Q 252 204 258 184Z
+    " fill="#06170c" stroke="#39ff75" stroke-width="7"
+       filter="drop-shadow(0 0 12px #00ff55)"/>
 
-<!-- Upper brow armor -->
-<path d="M185 280 Q400 205 615 280"
- fill="none" stroke="#55ff91"
- stroke-width="9" stroke-linecap="round"/>
+    <path d="
+      M 268 188
+      Q 305 157 345 178
+      Q 357 186 351 202
+      Q 316 226 280 208
+      Q 265 201 268 188Z
+    " fill="url(#eyeGlow)"/>
 
-<!-- Side mechanical panels -->
-<path d="M165 320 L120 345 L145 425 L180 440"
- fill="#0c2918" stroke="#32dd70" stroke-width="6"/>
-<path d="M635 320 L680 345 L655 425 L620 440"
- fill="#0c2918" stroke="#32dd70" stroke-width="6"/>
+    <g id="pupil">
+      <ellipse cx="313" cy="192" rx="12" ry="20" fill="#001b09"/>
+      <ellipse cx="307" cy="183" rx="5" ry="7" fill="#d7ffe1"/>
+    </g>
+  </g>
 
-<!-- Eyes -->
-<g id="eyes" class="glow" fill="url(#green)">
- <path d="
- M210 335
- Q260 275 335 300
- Q375 315 360 360
- Q345 405 290 390
- Q235 380 210 335 Z"/>
- <path d="
- M590 335
- Q540 275 465 300
- Q425 315 440 360
- Q455 405 510 390
- Q565 380 590 335 Z"/>
-</g>
+  <!-- Lower cheek and jaw detail -->
+  <path class="green" d="
+    M 145 245
+    Q 185 269 231 250
+    Q 253 238 270 222
+  " fill="none" stroke-width="6" stroke-linecap="round"/>
 
-<!-- Eye pupils -->
-<g id="pupils" fill="#063018">
- <ellipse cx="295" cy="345" rx="17" ry="27"/>
- <ellipse cx="505" cy="345" rx="17" ry="27"/>
-</g>
+  <!-- Mouth -->
+  <path id="mouth" class="green" d="
+    M 119 231 Q 146 243 171 232
+  " fill="none" stroke-width="4" stroke-linecap="round"/>
 
-<!-- Eye reflections -->
-<g fill="#e1ffeb">
- <circle cx="285" cy="326" r="7"/>
- <circle cx="495" cy="326" r="7"/>
-</g>
-
-<!-- Short robotic muzzle -->
-<path d="
- M310 405
- Q400 370 490 405
- L470 460
- Q400 500 330 460 Z"
- fill="#0a2114"
- stroke="#35e778"
- stroke-width="5"/>
-
-<!-- Nose -->
-<path d="M378 405 Q400 390 422 405
- Q412 425 400 425 Q388 425 378 405Z"
- fill="url(#green)" class="glow"/>
-
-<!-- Mouth -->
-<path id="mouth" d="M365 449 Q400 465 435 449"
- fill="none" stroke="#65ff98"
- stroke-width="6" stroke-linecap="round"/>
-
-<!-- Muzzle details -->
-<path d="M350 435 L370 443 M450 435 L430 443"
- stroke="#4df58b" stroke-width="4"
- stroke-linecap="round"/>
-
-<!-- Forehead indicator -->
-<path d="M370 245 Q400 230 430 245"
- fill="none" stroke="#39e879"
- stroke-width="5" stroke-linecap="round"/>
-
-<circle cx="400" cy="242" r="6"
- fill="#baffcd" class="glow"/>
-
+  <!-- Small digital cheek marks -->
+  <path class="green" d="M 185 239 L 198 234 M 205 234 L 216 227"
+    fill="none" stroke-width="3" stroke-linecap="round"/>
 </svg>
 
-<div>
-<button onclick="setMood('normal')">Normal</button>
-<button onclick="setMood('happy')">Happy</button>
-<button onclick="setMood('angry')">Angry</button>
-<button onclick="setMood('surprised')">Surprised</button>
-<button onclick="document.documentElement.requestFullscreen()">Fullscreen</button>
-</div>
-
 <script>
-const face=document.getElementById("face");
-const eyes=document.getElementById("eyes");
-const pupils=document.getElementById("pupils");
-const mouth=document.getElementById("mouth");
+const mouth = document.getElementById("mouth");
 
-let mood="normal";
-
-function setMood(value) {
- mood=value;
- if(value==="happy") {
-  eyes.style.transform="scaleY(.8)";
-  mouth.setAttribute("d","M350 445 Q400 490 450 445");
- }
- else if(value==="angry") {
-  eyes.style.transform="scaleY(.7)";
-  mouth.setAttribute("d","M365 465 Q400 440 435 465");
- }
- else if(value==="surprised") {
-  eyes.style.transform="scaleY(1.2)";
-  mouth.setAttribute("d","M385 445 Q400 435 415 445 Q425 480 400 485 Q375 480 385 445Z");
- }
- else {
-  eyes.style.transform="";
-  mouth.setAttribute("d","M365 449 Q400 465 435 449");
- }
-}
-
-function blink() {
- if(mood==="normal") {
-  face.classList.add("blink");
-  setTimeout(()=>face.classList.remove("blink"),160);
- }
- setTimeout(blink,2500+Math.random()*3000);
-}
-
-function look() {
- let x=(Math.random()-.5)*22;
- pupils.style.transform=`translateX(${x}px)`;
- setTimeout(look,1800+Math.random()*2200);
-}
-
-blink();
-look();
-
-face.addEventListener("pointerdown",()=>{
- setMood("happy");
- setTimeout(()=>setMood("normal"),1200);
+document.addEventListener("click", () => {
+  mouth.setAttribute("d", "M 119 231 Q 146 253 171 232");
+  setTimeout(() => {
+    mouth.setAttribute("d", "M 119 231 Q 146 243 171 232");
+  }, 700);
 });
 </script>
+
 </body>
 </html>
